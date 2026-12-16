@@ -369,8 +369,7 @@ function init3d(){
    scene.add(tube(sm.map(([x,z])=>W3(x,z,hgt(x,z)+.03))))}
 
   const lm=new THREE.MeshBasicMaterial({color:0x38BDF8,transparent:true,opacity:.85,side:THREE.DoubleSide,depthWrite:false});
-  const kk=[];for(let a=0;a<40;a++){const t=a/40*Math.PI*2;kk.push([73.43+Math.cos(t)*.14,39.02+Math.sin(t)*.1])}
-  G.lakes.concat([kk]).forEach(l=>{const g=l.map(p=>g2(p[0],p[1]));let y=0;g.forEach(p=>y=Math.max(y,hgt(p[0],p[1])));const m=new THREE.Mesh(new THREE.ShapeGeometry(new THREE.Shape(g.map(p=>new THREE.Vector2((p[0]-W/2)*S,(p[1]-H/2)*S)))),lm);m.rotation.x=Math.PI/2;m.position.y=y+.01;scene.add(m)});
+  G.lakes.forEach(l=>{const g=l.map(p=>g2(p[0],p[1]));let y=0;g.forEach(p=>y=Math.max(y,hgt(p[0],p[1])));const m=new THREE.Mesh(new THREE.ShapeGeometry(new THREE.Shape(g.map(p=>new THREE.Vector2((p[0]-W/2)*S,(p[1]-H/2)*S)))),lm);m.rotation.x=Math.PI/2;m.position.y=y+.01;scene.add(m)});
 
   // neural dot overlay
   const dp2=[];const ds=mob?6:4;
