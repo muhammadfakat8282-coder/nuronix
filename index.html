@@ -107,18 +107,13 @@ section h2{font-size:clamp(32px,3.8vw,48px);max-width:18em}
 .lingo .go{background:#F8B98B;color:#3a1d0a}.lingo .go:hover{background:#ffcaa3}
 .note{font-size:13px;opacity:.75;margin:0}
 /* vision */
-.vgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);margin-top:44px;align-items:start}
+.vgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:24px;margin-top:44px}
 @media(max-width:860px){.vgrid{grid-template-columns:1fr}}
-.alt{display:grid;gap:12px}
-.alt .row{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
-.alt .from{color:var(--mut);font-size:15px}
-.alt .to{color:var(--hi);font-weight:600;font-size:15px}
-.alt .arr{color:var(--sig)}
 .st{display:inline-block;margin-top:4px;font-size:13px;font-weight:600;padding:2px 10px;border-radius:999px}
 .st.on{background:rgba(245,184,61,.15);color:var(--lt)}.st.pl{background:rgba(34,211,238,.1);color:var(--sig)}
 .steps{display:grid;gap:0;counter-reset:s}
 .step{display:grid;grid-template-columns:52px minmax(0,1fr);gap:16px;padding-bottom:28px;position:relative}
-.step:not(:last-child)::after{content:"";position:absolute;left:25px;top:52px;bottom:4px;width:2px;background:linear-gradient(var(--sig),#1E293B)}
+
 .dot{width:52px;height:52px;border-radius:50%;border:3px solid var(--sig);display:grid;place-items:center;position:relative}
 .dot::after{content:"";width:16px;height:16px;border-radius:50%;background:var(--lt);box-shadow:0 0 18px var(--lt)}
 .step h3{font-size:20px;margin:12px 0 4px}.step p{margin:0;font-size:15.5px}
@@ -205,11 +200,9 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;
   <div class="wrap">
     <p class="kick" data-t="v_k">Ҳадафи мо</p>
     <h2 data-t="v_h">Тоҷикистони рақамӣ, бо дасти худамон</h2>
-    <p class="lead" data-t="v_l">Мо мехоҳем, ки тоҷикон барои паём, вохӯрӣ ва таҳсил ба хизматҳои хориҷӣ вобаста набошанд, ва ҳар тиҷорат — аз дӯкони хурд то ширкати калон — қадам ба қадам рақамӣ шавад.</p>
+    <p class="lead" data-t="v_l">Мо мехоҳем, ки ҳар тиҷорат — аз дӯкони хурд то ширкати калон — қадам ба қадам рақамӣ шавад, бо технологияе, ки дар Тоҷикистон сохта шудааст.</p>
     <div class="vgrid">
-      <div class="alt" id="alt"></div>
-      <div class="steps" id="steps"></div>
-    </div>
+      <div class="steps vgrid" id="steps"></div>
   </div>
 </section>
 
@@ -241,12 +234,12 @@ const T={
 tg:{n1:"Хизматҳо",n2:"Маҳсулот",n3:"Ҳадаф",n4:"Тамос",intro:"Nuronix — ширкати технологии тоҷикӣ. Мо барнома, сомона ва системаҳои зеҳни сунъӣ месозем, то кору тиҷорат дар Тоҷикистон рақамӣ шавад.",cta1:"Тамос гиред",cta2:"Маҳсулоти мо",cap:"Харитаи релефи Тоҷикистон",
 s_k:"Хизматҳои мо",s_h:"Аз сомонаи аввал то системаи пурра",s_plus:"<b>+</b> Ва маҳсулоти нармафзории махсус барои ниёзҳои шумо.",
 p_k:"Маҳсулоти мо",p_h:"Аллакай кор мекунанд",k_tag:"Хати форсиро омӯзед ва бо адибони бузурги форсу тоҷик ошно шавед",k_conv:"Табдили хат",k_by:"— Рӯдакӣ",l_tag:"Забони англисӣ ва чиниро бо Барс омӯзед",l_d:"Барномаи ройгон бо шарҳ ба забони тоҷикӣ. Нусхаи русӣ ҳам дорад.",
-v_k:"Ҳадафи мо",v_h:"Тоҷикистони рақамӣ, бо дасти худамон",v_l:"Мо мехоҳем, ки тоҷикон барои паём, вохӯрӣ ва таҳсил ба хизматҳои хориҷӣ вобаста набошанд, ва ҳар тиҷорат — аз дӯкони хурд то ширкати калон — қадам ба қадам рақамӣ шавад.",
+v_k:"Ҳадафи мо",v_h:"Тоҷикистони рақамӣ, бо дасти худамон",v_l:"Мо мехоҳем, ки ҳар тиҷорат — аз дӯкони хурд то ширкати калон — қадам ба қадам рақамӣ шавад, бо технологияе, ки дар Тоҷикистон сохта шудааст.",
 c_k:"Тамос",c_h:"Лоиҳа доред? Нависед.",c_l:"Дар бораи кори худ нақл кунед. Мо ҷавоб медиҳем ва роҳи беҳтаринро пешниҳод мекунем.",ig_d:"Дар Instagram ба мо паём нависед ё навигариҳоро бинед.",ig_b:"Кушодани Instagram →",cyr:"Кириллӣ",fa:"Хати форсӣ"},
 en:{n1:"Services",n2:"Products",n3:"Vision",n4:"Contact",intro:"Nuronix is a Tajik technology company. We build apps, websites and AI systems so that work and business in Tajikistan can go digital.",cta1:"Get in touch",cta2:"Our products",cap:"Relief map of Tajikistan",
 s_k:"What we do",s_h:"From a first website to a complete system",s_plus:"<b>+</b> And custom software products built around your needs.",
 p_k:"Our products",p_h:"Already live",k_tag:"Learn Persian. Meet our great poets.",k_conv:"Script converter",k_by:"— Rudaki",l_tag:"Learn English & Chinese — free",l_d:"A free app with explanations in Tajik. A Russian version is available too.",
-v_k:"Vision",v_h:"A digital Tajikistan, built by us",v_l:"We want Tajiks to stop depending on foreign services to message, meet and learn, and every business, from a corner shop to a large company, to go digital step by step.",
+v_k:"Vision",v_h:"A digital Tajikistan, built by us",v_l:"We want every business, from a corner shop to a large company, to go digital step by step, with technology built in Tajikistan.",
 c_k:"Contact",c_h:"Have a project? Write to us.",c_l:"Tell us about your work. We'll reply and suggest the best way forward.",ig_d:"Send us a message on Instagram or follow our news.",ig_b:"Open Instagram →",cyr:"Cyrillic",fa:"Persian script"}};
 const SV={tg:[["Барномаҳои мобилӣ","Барномаҳо барои Android ва iOS, ки бо забони тоҷикӣ кор мекунанд."],["Сомона ва платформаҳо","Аз сомонаи оддии ширкат то платформаҳои калон бо ҳазорон корбар."],["Зеҳни сунъӣ ва автоматикунонӣ","Корҳои такрориро ба мошин супоред: ботҳо, коркарди ҳуҷҷатҳо, ҳисобот."],["Хизматрасонии IT барои ширкатҳо","Система, шабака ва дастгирӣ барои ширкатҳо ва ниҳодҳои давлатӣ."]],
 en:[["Mobile apps","Android and iOS apps that work in Tajik."],["Websites & platforms","From a simple company site to platforms with thousands of users."],["AI & automation","Hand repetitive work to machines: chatbots, document processing, reports."],["IT services for companies & government","Systems, infrastructure and support for companies and public bodies."]]};
@@ -257,7 +250,6 @@ const IC=[
 '<path d="M8 42V14l16-8 16 8v28" stroke="#22D3EE" stroke-width="3" fill="none" stroke-linejoin="round"/><path d="M4 42h40" stroke="#22D3EE" stroke-width="3"/><rect x="19" y="28" width="10" height="14" fill="#F5B83D"/><circle cx="24" cy="18" r="3" fill="#22D3EE"/>'];
 const KF={tg:["Омӯзиши забон ва хати форсӣ — қадам ба қадам, барои тоҷикон","Адибони форсу тоҷик — Рӯдакӣ, Фирдавсӣ, Хайём, Мавлавӣ, Саъдӣ, Ҳофиз","Табдили хат — матни кириллиро ба хати форсӣ гардонед"],en:["Persian language and script, step by step, for Tajiks","Persian and Tajik poets: Rudaki, Ferdowsi, Khayyam, Rumi, Saadi, Hafez","Script converter: turn Cyrillic text into Persian script"]};
 const LF={tg:["Дарсҳои кӯтоҳ: 5–10 дақиқа дар як рӯз","Ройгон ва бе реклама","Бе интернет ҳам кор мекунад"],en:["Short lessons: 5–10 minutes a day","Free, with no ads","Works offline too"]};
-const AL={tg:[["Таҳсил бо барномаҳои хориҷӣ","Хат ва Lingobars","on","Тайёр"],["Паёмрасонҳои хориҷӣ","Паёмрасони тоҷикӣ","pl","Дар нақша"],["Вохӯриҳои онлайн дар хориҷ","Платформаи видеои дохилӣ","pl","Дар нақша"]],en:[["Foreign learning apps","Khat and Lingobars","on","Live"],["Foreign messengers","A Tajik messenger","pl","Planned"],["Foreign video meetings","A local video platform","pl","Planned"]]};
 const STP={tg:[["Сомона","Тиҷорати шумо дар интернет пайдо мешавад."],["Барнома","Мизоҷон аз телефон фармоиш медиҳанд ва пардохт мекунанд."],["Автоматикунонӣ","Ҳисоб, анбор ва ҳисобот худкор мешаванд, бо ёрии зеҳни сунъӣ."]],en:[["Website","Your business shows up online."],["App","Customers order and pay from their phone."],["Automation","Accounts, stock and reports run themselves, with AI."]]};
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -271,7 +263,6 @@ function render(){
   $("#svc").innerHTML=SV[L].map((s,i)=>`<div class="card"><svg viewBox="0 0 48 48" aria-hidden="true">${IC[i]}</svg><h3>${s[0]}</h3><p>${s[1]}</p></div>`).join("");
   $("#kf").innerHTML=KF[L].map(x=>`<li>${x}</li>`).join("");
   $("#lf").innerHTML=LF[L].map(x=>`<li>${x}</li>`).join("");
-  $("#alt").innerHTML=AL[L].map(a=>`<div class="row"><div class="from">${a[0]}</div><div class="arr">→</div><div class="to">${a[1]}<br><span class="st ${a[2]}">${a[3]}</span></div></div>`).join("");
   $("#steps").innerHTML=STP[L].map(s=>`<div class="step"><div class="dot"></div><div><h3>${s[0]}</h3><p>${s[1]}</p></div></div>`).join("");
   $("#vlab").textContent=script?d.fa:d.cyr;
 }
