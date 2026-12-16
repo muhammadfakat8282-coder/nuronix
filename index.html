@@ -26,7 +26,7 @@
 html{scroll-behavior:smooth;scroll-padding-top:72px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;color:var(--hi);margin:0;line-height:1.08;font-weight:700}
-:lang(tg) h2,:lang(tg) h3{font-family:Inter,sans-serif;letter-spacing:-.01em}
+:lang(tg) h2,:lang(tg) h3,:lang(ru) h2,:lang(ru) h3{font-family:Inter,sans-serif;letter-spacing:-.01em}
 a{color:var(--sig)}
 .wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
 .btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;font:600 16px Inter,sans-serif;text-decoration:none;border:1px solid transparent;cursor:pointer}
@@ -40,8 +40,9 @@ nav .wrap{display:flex;align-items:center;gap:20px;height:64px}
 .brand svg{width:34px;height:34px}
 .links{display:flex;gap:4px;margin-inline-start:auto}
 .links a{color:var(--ink);text-decoration:none;padding:10px 12px;font-size:15px;border-radius:8px}.links a:hover{color:var(--hi)}
-#lang{min-height:44px;min-width:64px;border-radius:999px;border:1px solid #2b3a55;background:transparent;color:var(--hi);font:600 14px Inter;cursor:pointer}
-#lang b{color:var(--sig)}
+#lang{display:flex;padding:3px;border-radius:999px;border:1px solid #2b3a55}
+#lang button{min-height:38px;min-width:42px;border:0;border-radius:999px;background:transparent;color:var(--ink);font:600 14px Inter;cursor:pointer}
+#lang button[aria-pressed=true]{background:#16233a;color:var(--sig)}
 @media(max-width:760px){.links{display:none}#lang{margin-inline-start:auto}}
 /* hero */
 .hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
@@ -138,7 +139,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;
 <nav><div class="wrap">
   <a class="brand" href="#top" aria-label="Nuronix"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="32" fill="none" stroke="#22D3EE" stroke-width="7"/><circle cx="50" cy="50" r="11" fill="#F5B83D"/><circle cx="72.6" cy="27.4" r="8" fill="#22D3EE" stroke="#0B1220" stroke-width="4"/></svg>NURONIX</a>
   <div class="links"><a href="#services" data-t="n1">Хизматҳо</a><a href="#products" data-t="n2">Маҳсулот</a><a href="#vision" data-t="n3">Ҳадаф</a><a href="#contact" data-t="n4">Тамос</a></div>
-  <button id="lang" aria-label="Change language"><b>TJ</b> / EN</button>
+  <div id="lang" role="group" aria-label="Language"><button data-l="tg" lang="tg">TJ</button><button data-l="en" lang="en">EN</button><button data-l="ru" lang="ru">RU</button></div>
 </div></nav>
 
 <header class="hero" id="top">
@@ -240,33 +241,39 @@ en:{n1:"Services",n2:"Products",n3:"Vision",n4:"Contact",intro:"Nuronix is a Taj
 s_k:"What we do",s_h:"From a first website to a complete system",s_plus:"<b>+</b> And custom software products built around your needs.",
 p_k:"Our products",p_h:"Already live",k_tag:"Learn Persian. Meet our great poets.",k_conv:"Script converter",k_by:"— Rudaki",l_tag:"Learn English & Chinese — free",l_d:"A free app with explanations in Tajik. A Russian version is available too.",
 v_k:"Vision",v_h:"A digital Tajikistan, built by us",v_l:"We want every business, from a corner shop to a large company, to go digital step by step, with technology built in Tajikistan.",
-c_k:"Contact",c_h:"Have a project? Write to us.",c_l:"Tell us about your work. We'll reply and suggest the best way forward.",ig_d:"Send us a message on Instagram or follow our news.",ig_b:"Open Instagram →",cyr:"Cyrillic",fa:"Persian script"}};
+c_k:"Contact",c_h:"Have a project? Write to us.",c_l:"Tell us about your work. We'll reply and suggest the best way forward.",ig_d:"Send us a message on Instagram or follow our news.",ig_b:"Open Instagram →",cyr:"Cyrillic",fa:"Persian script"},
+ru:{n1:"Услуги",n2:"Продукты",n3:"Цель",n4:"Контакты",intro:"Nuronix — таджикская технологическая компания. Мы создаём приложения, сайты и системы искусственного интеллекта, чтобы работа и бизнес в Таджикистане стали цифровыми.",cta1:"Связаться",cta2:"Наши продукты",cap:"Рельефная карта Таджикистана",
+s_k:"Наши услуги",s_h:"От первого сайта до полноценной системы",s_plus:"<b>+</b> А также собственные программные продукты под ваши задачи.",
+p_k:"Наши продукты",p_h:"Уже работают",k_tag:"Изучайте персидское письмо и знакомьтесь с великими персидско-таджикскими поэтами",k_conv:"Конвертер письма",k_by:"— Рудаки",l_tag:"Учите английский и китайский вместе с Барсом",l_d:"Бесплатное приложение с объяснениями на таджикском. Есть и русская версия.",
+v_k:"Наша цель",v_h:"Цифровой Таджикистан — своими руками",v_l:"Мы хотим, чтобы каждый бизнес — от маленького магазина до крупной компании — шаг за шагом становился цифровым, с технологиями, созданными в Таджикистане.",
+c_k:"Контакты",c_h:"Есть проект? Напишите нам.",c_l:"Расскажите о своей работе. Мы ответим и предложим лучшее решение.",ig_d:"Напишите нам в Instagram или следите за новостями.",ig_b:"Открыть Instagram →",cyr:"Кириллица",fa:"Персидское письмо"}};
 const SV={tg:[["Барномаҳои мобилӣ","Барномаҳо барои Android ва iOS, ки бо забони тоҷикӣ кор мекунанд."],["Сомона ва платформаҳо","Аз сомонаи оддии ширкат то платформаҳои калон бо ҳазорон корбар."],["Зеҳни сунъӣ ва автоматикунонӣ","Корҳои такрориро ба мошин супоред: ботҳо, коркарди ҳуҷҷатҳо, ҳисобот."],["Хизматрасонии IT барои ширкатҳо","Система, шабака ва дастгирӣ барои ширкатҳо ва ниҳодҳои давлатӣ."]],
-en:[["Mobile apps","Android and iOS apps that work in Tajik."],["Websites & platforms","From a simple company site to platforms with thousands of users."],["AI & automation","Hand repetitive work to machines: chatbots, document processing, reports."],["IT services for companies & government","Systems, infrastructure and support for companies and public bodies."]]};
+en:[["Mobile apps","Android and iOS apps that work in Tajik."],["Websites & platforms","From a simple company site to platforms with thousands of users."],["AI & automation","Hand repetitive work to machines: chatbots, document processing, reports."],["IT services for companies & government","Systems, infrastructure and support for companies and public bodies."]],
+ru:[["Мобильные приложения","Приложения для Android и iOS, которые работают на таджикском."],["Сайты и платформы","От простого сайта компании до платформ с тысячами пользователей."],["ИИ и автоматизация","Передайте рутину машинам: чат-боты, обработка документов, отчёты."],["IT-услуги для компаний и госсектора","Системы, инфраструктура и поддержка для компаний и государственных учреждений."]]};
 const IC=[
 '<rect x="14" y="5" width="20" height="38" rx="4" stroke="#22D3EE" stroke-width="3" fill="none"/><circle cx="24" cy="36" r="2.6" fill="#F5B83D"/>',
 '<rect x="5" y="9" width="38" height="30" rx="4" stroke="#22D3EE" stroke-width="3" fill="none"/><path d="M5 17h38" stroke="#22D3EE" stroke-width="3"/><circle cx="24" cy="28" r="4" fill="#F5B83D"/>',
 '<circle cx="24" cy="24" r="7" fill="#F5B83D"/><g stroke="#22D3EE" stroke-width="3"><path d="M24 17V6M24 31v11M17 24H6M31 24h11"/></g><g fill="#22D3EE"><circle cx="24" cy="6" r="3.5"/><circle cx="24" cy="42" r="3.5"/><circle cx="6" cy="24" r="3.5"/><circle cx="42" cy="24" r="3.5"/></g>',
 '<path d="M8 42V14l16-8 16 8v28" stroke="#22D3EE" stroke-width="3" fill="none" stroke-linejoin="round"/><path d="M4 42h40" stroke="#22D3EE" stroke-width="3"/><rect x="19" y="28" width="10" height="14" fill="#F5B83D"/><circle cx="24" cy="18" r="3" fill="#22D3EE"/>'];
-const KF={tg:["Омӯзиши забон ва хати форсӣ — қадам ба қадам, барои тоҷикон","Адибони форсу тоҷик — Рӯдакӣ, Фирдавсӣ, Хайём, Мавлавӣ, Саъдӣ, Ҳофиз","Табдили хат — матни кириллиро ба хати форсӣ гардонед"],en:["Persian language and script, step by step, for Tajiks","Persian and Tajik poets: Rudaki, Ferdowsi, Khayyam, Rumi, Saadi, Hafez","Script converter: turn Cyrillic text into Persian script"]};
-const LF={tg:["Дарсҳои кӯтоҳ: 5–10 дақиқа дар як рӯз","Ройгон ва бе реклама","Бе интернет ҳам кор мекунад"],en:["Short lessons: 5–10 minutes a day","Free, with no ads","Works offline too"]};
-const STP={tg:[["Сомона","Тиҷорати шумо дар интернет пайдо мешавад."],["Барнома","Мизоҷон аз телефон фармоиш медиҳанд ва пардохт мекунанд."],["Автоматикунонӣ","Ҳисоб, анбор ва ҳисобот худкор мешаванд, бо ёрии зеҳни сунъӣ."]],en:[["Website","Your business shows up online."],["App","Customers order and pay from their phone."],["Automation","Accounts, stock and reports run themselves, with AI."]]};
+const KF={tg:["Омӯзиши забон ва хати форсӣ — қадам ба қадам, барои тоҷикон","Адибони форсу тоҷик — Рӯдакӣ, Фирдавсӣ, Хайём, Мавлавӣ, Саъдӣ, Ҳофиз","Табдили хат — матни кириллиро ба хати форсӣ гардонед"],en:["Persian language and script, step by step, for Tajiks","Persian and Tajik poets: Rudaki, Ferdowsi, Khayyam, Rumi, Saadi, Hafez","Script converter: turn Cyrillic text into Persian script"],ru:["Персидский язык и письмо — шаг за шагом, для таджиков","Персидские и таджикские поэты — Рудаки, Фирдоуси, Хайям, Руми, Саади, Хафиз","Конвертер — переводите кириллицу в персидское письмо"]};
+const LF={tg:["Дарсҳои кӯтоҳ: 5–10 дақиқа дар як рӯз","Ройгон ва бе реклама","Бе интернет ҳам кор мекунад"],en:["Short lessons: 5–10 minutes a day","Free, with no ads","Works offline too"],ru:["Короткие уроки: 5–10 минут в день","Бесплатно и без рекламы","Работает без интернета"]};
+const STP={tg:[["Сомона","Тиҷорати шумо дар интернет пайдо мешавад."],["Барнома","Мизоҷон аз телефон фармоиш медиҳанд ва пардохт мекунанд."],["Автоматикунонӣ","Ҳисоб, анбор ва ҳисобот худкор мешаванд, бо ёрии зеҳни сунъӣ."]],en:[["Website","Your business shows up online."],["App","Customers order and pay from their phone."],["Automation","Accounts, stock and reports run themselves, with AI."]],ru:[["Сайт","Ваш бизнес появляется в интернете."],["Приложение","Клиенты заказывают и оплачивают с телефона."],["Автоматизация","Учёт, склад и отчёты работают сами, с помощью ИИ."]]};
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-let L="tg";try{L=localStorage.getItem("nx-lang")||"tg"}catch(e){}
+let L="tg";try{L=localStorage.getItem("nx-lang")||(/^ru/i.test(navigator.language)?"ru":"tg")}catch(e){}if(!T[L])L="tg";
 let script=0;
 function render(){
   document.documentElement.lang=L;
   const d=T[L];
   document.querySelectorAll("[data-t]").forEach(e=>{const v=d[e.dataset.t];if(v!=null)e.innerHTML=v});
-  $("#lang").innerHTML=L==="tg"?"<b>TJ</b> / EN":"TJ / <b>EN</b>";
+  document.querySelectorAll("#lang button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l===L));
   $("#svc").innerHTML=SV[L].map((s,i)=>`<div class="card"><svg viewBox="0 0 48 48" aria-hidden="true">${IC[i]}</svg><h3>${s[0]}</h3><p>${s[1]}</p></div>`).join("");
   $("#kf").innerHTML=KF[L].map(x=>`<li>${x}</li>`).join("");
   $("#lf").innerHTML=LF[L].map(x=>`<li>${x}</li>`).join("");
   $("#steps").innerHTML=STP[L].map(s=>`<div class="step"><div class="dot"></div><div><h3>${s[0]}</h3><p>${s[1]}</p></div></div>`).join("");
   $("#vlab").textContent=script?d.fa:d.cyr;
 }
-$("#lang").addEventListener("click",()=>{L=L==="tg"?"en":"tg";try{localStorage.setItem("nx-lang",L)}catch(e){}render()});
+$("#lang").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;L=b.dataset.l;try{localStorage.setItem("nx-lang",L)}catch(e){}render()});
 render();
 
 /* Khat verse: Cyrillic <-> Persian */
@@ -290,8 +297,9 @@ const mapEl=$("#map");
 const pts=G.ring.map(p=>g2(p[0],p[1]));
 mapEl.innerHTML=`<svg class="fb" viewBox="0 0 ${W} ${H}" aria-hidden="true"><path d="M${pts.map(p=>p[0].toFixed(1)+" "+p[1].toFixed(1)).join("L")}Z" fill="#111A2E" stroke="#22D3EE" stroke-width="1"/></svg>`;
 const CITIES=[["Душанбе","Dushanbe",68.78,38.56,1],["Хуҷанд","Khujand",69.62,40.28],["Хоруғ","Khorog",71.55,37.49],["Кӯлоб","Kulob",69.78,37.91],["Бохтар","Bokhtar",68.78,37.84],["Истаравшан","Istaravshan",69.0,39.91],["Панҷакент","Panjakent",67.61,39.49],["Мурғоб","Murghob",73.97,38.17],["Рашт","Rasht",70.38,39.02]];
+const CRU=["Душанбе","Худжанд","Хорог","Куляб","Бохтар","Истаравшан","Пенджикент","Мургаб","Рашт"];
 const LINKS=[[0,1],[0,2],[0,3],[0,4],[0,6],[0,8],[1,5],[5,6],[3,2],[2,7],[8,7],[3,4],[8,1]];
-const MARKS=[{t:["Помир","Pamir"],lon:72.55,lat:37.8,dy:1.05,c:"rg"},{t:["▲ Исмоили Сомонӣ · 7495 м","▲ Ismoil Somoni · 7,495 m"],lon:72.02,lat:38.94,dy:.12,c:"pk"},{t:["Кӯли Қарокӯл","Karakul Lake"],lon:73.43,lat:39.02,dy:.08,c:"wt"},{t:["Вахш","Vakhsh"],lon:69.95,lat:38.83,dy:.1,c:"wt"}];
+const MARKS=[{t:["Помир","Pamir","Памир"],lon:72.55,lat:37.8,dy:1.05,c:"rg"},{t:["▲ Исмоили Сомонӣ · 7495 м","▲ Ismoil Somoni · 7,495 m","▲ пик Сомони · 7495 м"],lon:72.02,lat:38.94,dy:.12,c:"pk"},{t:["Кӯли Қарокӯл","Karakul Lake","озеро Каракуль"],lon:73.43,lat:39.02,dy:.08,c:"wt"},{t:["Вахш","Vakhsh","Вахш"],lon:69.95,lat:38.83,dy:.1,c:"wt"}];
 
 const s=document.createElement("script");
 s.src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js";
@@ -389,9 +397,9 @@ function init3d(){
   const pulses=[];arcs.forEach((cv,i)=>{for(let k=0;k<2;k++){const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:pulseTex,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending}));sp.scale.set(.55,.55,1);scene.add(sp);pulses.push({sp,cv,off:(i*.37+k*.5)%1,sp0:.12+((i*7)%5)*.025,dir:(i+k)%2})}});
 
   // HTML labels
-  const anchors=CITIES.map((c,i)=>({p:cityP[i],t:[c[0],c[1]],c:"lbl"+(c[4]?" c":"")})).concat(MARKS.map(m=>{const g=g2(m.lon,m.lat);return{p:W3(g[0],g[1],hgt(g[0],g[1])+m.dy),t:m.t,c:"lbl "+m.c}}));
+  const anchors=CITIES.map((c,i)=>({p:cityP[i],t:[c[0],c[1],CRU[i]],c:"lbl"+(c[4]?" c":"")})).concat(MARKS.map(m=>{const g=g2(m.lon,m.lat);return{p:W3(g[0],g[1],hgt(g[0],g[1])+m.dy),t:m.t,c:"lbl "+m.c}}));
   anchors.forEach(a=>{a.el=document.createElement("div");a.el.className=a.c;mapEl.appendChild(a.el)});
-  const setLbl=()=>anchors.forEach(a=>a.el.textContent=a.t[L==="tg"?0:1]);setLbl();
+  const setLbl=()=>anchors.forEach(a=>a.el.textContent=a.t[{tg:0,en:1,ru:2}[L]]);setLbl();
   $("#lang").addEventListener("click",setLbl);
 
   mapEl.querySelector("svg.fb").remove();
