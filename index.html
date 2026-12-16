@@ -294,9 +294,9 @@ function hgt(x,z){const i=Math.floor(x),j=Math.floor(z),fx=x-i,fz=z-j;const q=[r
 const mapEl=$("#map");
 const pts=G.ring.map(p=>g2(p[0],p[1]));
 mapEl.innerHTML=`<svg class="fb" viewBox="0 0 ${W} ${H}" aria-hidden="true"><path d="M${pts.map(p=>p[0].toFixed(1)+" "+p[1].toFixed(1)).join("L")}Z" fill="#111A2E" stroke="#22D3EE" stroke-width="1"/></svg>`;
-const CITIES=[["Душанбе","Dushanbe",68.78,38.56,1],["Хуҷанд","Khujand",69.62,40.28],["Хоруғ","Khorog",71.55,37.49],["Кӯлоб","Kulob",69.78,37.91],["Бохтар","Bokhtar",68.78,37.84],["Истаравшан","Istaravshan",69.0,39.91],["Панҷакент","Panjakent",67.61,39.49],["Мурғоб","Murghob",73.97,38.17],["Рашт","Rasht",70.38,39.02]];
-const CRU=["Душанбе","Худжанд","Хорог","Куляб","Бохтар","Истаравшан","Пенджикент","Мургаб","Рашт"];
-const LINKS=[[0,1],[0,2],[0,3],[0,4],[0,6],[0,8],[1,5],[5,6],[3,2],[2,7],[8,7],[3,4],[8,1]];
+const CITIES=[["Душанбе","Dushanbe",68.78,38.56,1],["Хуҷанд","Khujand",69.62,40.28],["Хоруғ","Khorog",71.55,37.49],["Кӯлоб","Kulob",69.78,37.91],["Бохтар","Bokhtar",68.78,37.84],["Истаравшан","Istaravshan",69.0,39.91],["Панҷакент","Panjakent",67.61,39.49],["Мурғоб","Murghob",73.97,38.17],["Рашт","Rasht",70.38,39.02],["Данғара","Danghara",69.33,38.1]];
+const CRU=["Душанбе","Худжанд","Хорог","Куляб","Бохтар","Истаравшан","Пенджикент","Мургаб","Рашт","Дангара"];
+const LINKS=[[0,1],[0,2],[0,3],[0,4],[0,6],[0,8],[1,5],[5,6],[3,2],[2,7],[8,7],[3,4],[8,1],[0,9],[9,3]];
 const MARKS=[{t:["Помир","Pamir","Памир"],lon:72.55,lat:37.8,dy:1.05,c:"rg"},{t:["Вахш","Vakhsh","Вахш"],lon:69.95,lat:38.83,dy:.1,c:"wt"}];
 
 const s=document.createElement("script");
@@ -394,7 +394,7 @@ function init3d(){
   const pulses=[];arcs.forEach((cv,i)=>{for(let k=0;k<2;k++){const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:pulseTex,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending}));sp.scale.set(.55,.55,1);scene.add(sp);pulses.push({sp,cv,off:(i*.37+k*.5)%1,sp0:.12+((i*7)%5)*.025,dir:(i+k)%2})}});
 
   // HTML labels
-  const anchors=CITIES.map((c,i)=>({p:cityP[i],t:[c[0],c[1],CRU[i]],c:"lbl"+(c[4]?" c":"")+(i==4||i==5?" sm":"")})).concat(MARKS.map(m=>{const g=g2(m.lon,m.lat);return{p:W3(g[0],g[1],hgt(g[0],g[1])+m.dy),t:m.t,c:"lbl "+m.c}}));
+  const anchors=CITIES.map((c,i)=>({p:cityP[i],t:[c[0],c[1],CRU[i]],c:"lbl"+(c[4]?" c":"")+(i==4||i==5||i==9?" sm":"")})).concat(MARKS.map(m=>{const g=g2(m.lon,m.lat);return{p:W3(g[0],g[1],hgt(g[0],g[1])+m.dy),t:m.t,c:"lbl "+m.c}}));
   anchors.forEach(a=>{a.el=document.createElement("div");a.el.className=a.c;mapEl.appendChild(a.el)});
   const setLbl=()=>anchors.forEach(a=>a.el.textContent=a.t[{tg:0,en:1,ru:2}[L]]);setLbl();
   $("#lang").addEventListener("click",setLbl);
