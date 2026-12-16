@@ -55,12 +55,12 @@ nav .wrap{display:flex;align-items:center;gap:20px;height:64px}
 #map{position:relative;width:100vw;height:clamp(340px,60vh,640px);flex:none}
 #map canvas{position:absolute;inset:0;width:100%!important;height:100%!important;display:block;touch-action:pan-y}
 #map svg.fb{position:absolute;inset:12% 20%;width:60%;height:76%}
-#map .lbl{position:absolute;left:0;top:0;font:600 13px Inter;color:var(--hi);white-space:nowrap;pointer-events:none;background:rgba(11,18,32,.82);border:1px solid rgba(34,211,238,.45);border-radius:999px;padding:3px 10px;line-height:1.3;transform:translate(-50%,-140%);will-change:transform}
+#map .lbl{position:absolute;left:0;top:0;font:600 13px Inter;color:var(--hi);white-space:nowrap;pointer-events:none;background:rgba(11,18,32,.82);border:1px solid rgba(34,211,238,.45);border-radius:999px;padding:3px 10px;line-height:1.3;--o:translate(-50%,-150%);will-change:transform}
 #map .lbl.c{color:var(--lt);border-color:rgba(245,184,61,.7)}
 #map .lbl.pk{color:#fff;border-color:rgba(241,245,249,.35)}
 #map .lbl.wt{color:#7DD3FC;border-color:rgba(125,211,252,.4)}
 #map canvas{cursor:grab}#map.drag canvas{cursor:grabbing}
-@media(max-width:600px){#map .lbl{font-size:12px;padding:2px 8px}#map .lbl.pk,#map .lbl.wt,#map .lbl.sm{display:none}#map{height:44vh;min-height:300px}}
+@media(max-width:600px){#map .lbl{font-size:12px;padding:2px 8px}#map .lbl.pk,#map .lbl.wt{display:none}#map .lbl.ci4{--o:translate(-60%,45%)}#map .lbl.ci5{--o:translate(8px,-50%)}#map .lbl.ci8{--o:translate(-30%,50%)}#map .lbl.ci9{--o:translate(-15%,45%)}#map{height:44vh;min-height:300px}}
 .cap{display:none}
 .glow{position:absolute;inset:auto -10% -30% -10%;height:70%;background:radial-gradient(closest-side,rgba(34,211,238,.12),transparent);pointer-events:none}
 /* sections */
@@ -394,7 +394,7 @@ function init3d(){
   const pulses=[];arcs.forEach((cv,i)=>{for(let k=0;k<2;k++){const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:pulseTex,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending}));sp.scale.set(.55,.55,1);scene.add(sp);pulses.push({sp,cv,off:(i*.37+k*.5)%1,sp0:.12+((i*7)%5)*.025,dir:(i+k)%2})}});
 
   // HTML labels
-  const anchors=CITIES.map((c,i)=>({p:cityP[i],t:[c[0],c[1],CRU[i]],c:"lbl"+(c[4]?" c":"")+(i==4||i==5||i==9?" sm":"")})).concat(MARKS.map(m=>{const g=g2(m.lon,m.lat);return{p:W3(g[0],g[1],hgt(g[0],g[1])+m.dy),t:m.t,c:"lbl "+m.c}}));
+  const anchors=CITIES.map((c,i)=>({p:cityP[i],t:[c[0],c[1],CRU[i]],c:"lbl"+(c[4]?" c":"")+" ci"+i})).concat(MARKS.map(m=>{const g=g2(m.lon,m.lat);return{p:W3(g[0],g[1],hgt(g[0],g[1])+m.dy),t:m.t,c:"lbl "+m.c}}));
   anchors.forEach(a=>{a.el=document.createElement("div");a.el.className=a.c;mapEl.appendChild(a.el)});
   const setLbl=()=>anchors.forEach(a=>a.el.textContent=a.t[{tg:0,en:1,ru:2}[L]]);setLbl();
   $("#lang").addEventListener("click",setLbl);
@@ -421,7 +421,7 @@ function init3d(){
     if(!RM){pulses.forEach(p=>{let u=(sec*p.sp0+p.off)%1;if(p.dir)u=1-u;p.sp.position.copy(p.cv.getPoint(u));p.sp.material.opacity=Math.sin(Math.PI*u)});
       const k=(sec*.22)%1;rg.scale.setScalar(.3+k*5.5);rg.material.opacity=.55*(1-k)}else{pulses.forEach(p=>{p.sp.position.copy(p.cv.getPoint(p.off));p.sp.material.opacity=.8});rg.scale.setScalar(2);rg.material.opacity=.25}
     r.render(scene,cam);
-    anchors.forEach(a=>{v3.copy(a.p).project(cam);a.el.style.transform=`translate(${(v3.x*.5+.5)*ww}px,${(-v3.y*.5+.5)*hh}px) translate(-50%,-150%)`});
+    anchors.forEach(a=>{v3.copy(a.p).project(cam);a.el.style.transform=`translate(${(v3.x*.5+.5)*ww}px,${(-v3.y*.5+.5)*hh}px) var(--o)`});
   }
   const ro=new ResizeObserver(size);ro.observe(mapEl);size();
   let vis=true,raf=0;
